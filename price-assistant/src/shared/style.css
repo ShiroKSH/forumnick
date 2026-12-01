@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.48 "Segoe UI", system-ui, sans-serif;
+  color: #ecece8;
+  background: #141615;
+  --panel: #1c201d;
+  --edge: #3a443c;
+  --muted: #adb7ae;
+  --sell: #b6e481;
+  --buy: #ffb978;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+.workspace { width: min(100% - 3rem, 2440px); margin: 0 auto; }
+.masthead { display: flex; align-items: baseline; justify-content: space-between; padding: 1.25rem 0; color: var(--muted); }
+.wordmark { color: var(--sell); font-size: 1.2rem; font-weight: 750; letter-spacing: -.03em; text-decoration: none; }
+.layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 2.45fr) minmax(270px, .95fr); align-items: start; gap: 1rem; padding-bottom: 2rem; }
+.catalog, .market, .adviser { min-width: 0; background: var(--panel); border: 1px solid var(--edge); padding: 1.2rem; border-radius: 12px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-size: 1.35rem; letter-spacing: -.025em; }
+h3 { font-size: 1rem; }
+.catalog h1, .adviser h2 { margin-bottom: .85rem; }
+label { display: block; margin: .75rem 0 .25rem; font-size: .9rem; }
+select, input, button { font: inherit; color: inherit; }
+select, input { width: 100%; padding: .6rem .65rem; background: #141715; border: 1px solid #536154; border-radius: 6px; }
+option { background: #141715; }
+button { cursor: pointer; }
+:disabled { cursor: default; opacity: .65; }
+:focus-visible { outline: 2px solid var(--sell); outline-offset: 3px; }
+.muted { color: var(--muted); }
+.small { font-size: .84rem; }
+#matches, #source { margin-top: .65rem; }
+.items { list-style: none; margin: .55rem 0 0; padding: 3px; max-height: min(62dvh, 58rem); overflow-y: auto; }
+.items button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--edge); background: transparent; padding: .55rem .4rem; overflow-wrap: anywhere; }
+.items button:hover, .items button[aria-pressed="true"] { color: var(--sell); background: #293527; }
+.kicker { color: var(--sell); font-weight: 650; }
+.report-heading h2 { font-size: 2rem; overflow-wrap: anywhere; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0; }
+.quote { border-block: 1px solid var(--edge); padding: .8rem 0; min-height: 7rem; }
+.quote-price { font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quote h3 { margin-bottom: .3rem; }
+.quote .small + .small { margin-top: .18rem; }
+.fresh { color: var(--sell); }
+.old, .stale { color: var(--buy); }
+.chart-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .5rem; }
+.chart-heading h3 { margin-right: auto; }
+.legend { font-size: .82rem; }
+.sell { color: var(--sell); }
+.buy { color: var(--buy); }
+canvas { display: block; width: 100%; height: clamp(210px, 30vh, 460px); }
+.chart-panel { margin-bottom: .85rem; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.comparison { margin: .8rem 0; min-height: 2.8rem; font-size: .92rem; }
+.primary { width: 100%; background: var(--sell); color: #182312; border: 0; border-radius: 6px; padding: .68rem; font-weight: 700; }
+.adviser > p, .answer { margin-top: .75rem; }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer:empty { display: none; }
+.answer:not(:empty) { border-top: 1px solid var(--edge); padding-top: .75rem; }
+.status { color: var(--muted); padding-block: 1.1rem; }
+a { color: var(--sell); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 2000px) and (min-height: 1100px) {
+  :root { font-size: 20px; }
+  .layout { gap: 1.3rem; }
+  .catalog, .market, .adviser { padding: 1.5rem; }
+}
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(215px, .7fr) minmax(0, 2fr); }
+  .adviser { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .workspace { width: calc(100% - 1.25rem); }
+  .layout { display: flex; flex-direction: column; }
+  .layout > * { width: 100%; }
+  .items { max-height: 14rem; }
+  .report-heading h2 { font-size: 1.55rem; }
+}

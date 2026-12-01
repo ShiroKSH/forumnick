@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArzMarket / Цены</title>
+  <link rel="stylesheet" href="/src/shared/style.css">
+  <script type="module" src="/src/app.mjs"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="masthead">
+      <a href="/" class="wordmark">ArzMarket</a>
+      <span>Arizona RP</span>
+    </header>
+    <div class="layout">
+      <aside class="catalog" aria-label="Поиск по рынку">
+        <h1>Цены рынка</h1>
+        <label for="server">Сервер</label>
+        <select id="server" disabled></select>
+        <label for="search">Предмет</label>
+        <input id="search" type="search" placeholder="Например, деталь двигателя" maxlength="240" autocomplete="off" disabled>
+        <p id="matches" class="muted small" role="status">Загружаем серверы…</p>
+        <ul id="items" class="items" aria-label="Найденные предметы"></ul>
+      </aside>
+      <section class="market" aria-label="История цен">
+        <p id="market-status" class="status" role="status">Выберите предмет в списке.</p>
+        <div id="report" hidden>
+          <div class="report-heading">
+            <p id="selected-server" class="kicker"></p>
+            <h2 id="item-name"></h2>
+          </div>
+          <div class="quotes">
+            <section id="sell-quote" class="quote" aria-label="Продажа"></section>
+            <section id="buy-quote" class="quote" aria-label="Скупка"></section>
+          </div>
+          <section class="chart-panel">
+            <div class="chart-heading">
+              <h3>История по дням</h3>
+              <span class="legend sell">Продажа</span>
+              <span class="legend buy">Скупка</span>
+            </div>
+            <canvas id="chart" role="img"></canvas>
+            <p id="chart-range" class="muted small"></p>
+          </section>
+          <p class="muted small" id="source"></p>
+        </div>
+      </section>
+      <aside class="adviser" aria-labelledby="adviser-title">
+        <h2 id="adviser-title">Разбор цены</h2>
+        <fieldset id="advice-controls" disabled>
+          <legend class="sr-only">Параметры сравнения</legend>
+          <label for="side">Сторона рынка</label>
+          <select id="side">
+            <option value="sell">Продажа</option>
+            <option value="buy">Скупка</option>
+          </select>
+          <label for="offer">Цена за единицу</label>
+          <input id="offer" type="text" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Необязательно">
+          <p id="comparison" class="comparison" role="status"></p>
+          <button type="button" class="primary" id="ask">Спросить ИИ</button>
+        </fieldset>
+        <p class="muted small">Помощник использует историю ArzMarket и включённый лимит подписки.</p>
+        <div id="answer" class="answer" role="status"></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
